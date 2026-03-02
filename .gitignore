@@ -1,0 +1,22 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# Binary artifacts (hex, uf2)
+/*.hex
+/*.uf2
+
+# Nix / Direnv
+/.direnv/
+/result
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Misc
+*.log
