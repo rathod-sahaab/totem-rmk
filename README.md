@@ -1,6 +1,6 @@
 # Totem RMK Firmware
 
-[![Build UF2](https://github.com/USER/REPO/actions/workflows/build_uf2.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/build_uf2.yml)
+[![Build UF2](https://github.com/rathod-sahaab/totem-rmk/actions/workflows/build_uf2.yml/badge.svg)](https://github.com/rathod-sahaab/totem-rmk/actions/workflows/build_uf2.yml)
 
 This repository contains the custom [RMK](https://github.com/haobogu/rmk) firmware for the **Totem** keyboard, specifically tailored for the **Seeed Studio XIAO nRF52840**.
 
