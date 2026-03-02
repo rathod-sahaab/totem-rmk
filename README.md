@@ -1,78 +1,59 @@
-# nrf52840 BLE split example
+# Totem RMK Firmware
 
-RMK supports [nice!nano](https://nicekeyboards.com/nice-nano) as well as any custom nrf52840 board you have. 
+[![Build UF2](https://github.com/USER/REPO/actions/workflows/build_uf2.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/build_uf2.yml)
 
-## Build firmware
+This repository contains the custom [RMK](https://github.com/haobogu/rmk) firmware for the **Totem** keyboard, specifically tailored for the **Seeed Studio XIAO nRF52840**.
 
-You can build firmware for central and peripheral separately:
+## Features
 
-```shell
-# Build central firmware
-cargo build --release --bin central
+- **Split Wireless**: BLE connection between halves.
+- **Vial Support**: On-the-fly keymap configuration via [vial.rocks](https://vial.rocks).
+- **Xiao Optimized**: Correct battery ADC monitoring and bootloader offsets (0x27000) for Seeed XIAO nRF52840.
+- **QWERTY Layout**: Standard layout with thumb keys mapped for Space, Enter, Backspace, and Tab.
 
-# Build peripheral firmware
-cargo build --release --bin peripheral
+## Current Configuration
+
+- **Right Half**: Configured as the **Central** (connects to PC).
+- **Left Half**: Configured as the **Peripheral** (connects to Right half).
+
+## Build Instructions
+
+This project uses **Nix** to provide a reproducible build environment with all necessary dependencies (including `libclang` for bindgen).
+
+### 1. Enter Development Shell
+If you have `direnv` installed:
+```bash
+direnv allow
+```
+Or manually:
+```bash
+nix develop
 ```
 
-## Nice!nano support
-
-nice!nano has the [Adafruit_nRF52_Bootloader](https://github.com/adafruit/Adafruit_nRF52_Bootloader) built-in, which supports .uf2 firmware format. That means you don't need any debugging probe to flash your firmware. RMK uses `cargo-make` tool to generate .uf2 firmware, then generation processing is defined in `Makefile.toml`
-
-The following are steps of how to get .uf2 firmware work in RMK:
-
-1. Get `cargo-make` tool:
-   ```shell
-   cargo install --force cargo-make
-   ```
-2. Compile RMK and get .uf2:
-   ```shell
-   cargo make uf2 --release
-   ```
-3. Flash
-
-   Set your nice!nano to bootloader mode, a USB drive will show. Just drag the .uf2 firmware to USB drive. RMK will be automatically flashed. Check nice!nano's document: https://nicekeyboards.com/docs/nice-nano/getting-started#flashing-firmware-and-bootloaders. 
-
-Note that RMK will switch to USB mode if an USB cable is connected. Remember to remove USB cable after flashing!
-
-You can also check the instruction [here](https://nicekeyboards.com/docs/nice-nano/) for more info about nice!nano.
-
-## With debugging probe
-
-With a debugging probe, you can have the full control of you hardware. To use RMK you should check whether the bootloader is flashed to your board first. To use RMK with existing bootloader such as [Adafruit_nRF52_Bootloader](https://github.com/adafruit/Adafruit_nRF52_Bootloader), check `memory.x` in the project root, ensure that the flash starts from 0x00001000
-
-```
-MEMORY
-{
-  /* NOTE 1 K = 1 KiB = 1024 bytes */
-  /* These values correspond to the nRF52840 WITH Adafruit nRF52 bootloader */
-  FLASH : ORIGIN = 0x00001000, LENGTH = 1020K
-  RAM : ORIGIN = 0x20000008, LENGTH = 255K
-}
+### 2. Build UF2 Files
+Run the following command to compile both halves and generate UF2 files:
+```bash
+cargo make uf2 --release
 ```
 
-Or you can use RMK without bootloader:
+The resulting files will be in the root directory:
+- `rmk-central.uf2` (Flash to **Right** half)
+- `rmk-peripheral.uf2` (Flash to **Left** half)
 
-```
-MEMORY
-{
-  /* NOTE 1 K = 1 KiB = 1024 bytes */
-  /* These values correspond to the nRF52840 */
-  FLASH : ORIGIN = 0x00000000, LENGTH = 1024K
-  RAM : ORIGIN = 0x20000000, LENGTH = 256K
-}
-```
+## Flashing
 
-After you have `memory.x` set, use `cargo run --release` to flash the RMK firmware to your board:
+1. Connect your Totem via USB.
+2. Double-tap the **Reset** button on the Xiao to enter bootloader mode (it will appear as a USB drive named `XIAO-SENSE`).
+3. Drag and drop the corresponding `.uf2` file into the drive.
+4. The Xiao will automatically reboot and start the firmware.
 
-1. Enter example folder:
-   ```shell
-   cd examples/use_config/nrf52840_ble_split
-   ```
-2. Compile, flash and run the example
-   ```shell
-   # Run central firmware
-   cargo run --release --bin central
+## Vial Configuration
 
-   # Run peripheral firmware
-   cargo run --release --bin peripheral
-   ```
+1. Connect your keyboard via USB.
+2. Open **[vial.rocks](https://vial.rocks/)** in a WebHID-compatible browser (Chrome/Edge).
+3. Load the `vial.json` file provided in this repository if the keyboard is not automatically recognized.
+
+## Notes
+
+- **Battery Monitoring**: Pulls `P0.14` LOW to enable the hardware voltage divider on the Xiao.
+- **Memory Layout**: Application starts at `0x27000` to preserve the factory XIAO bootloader.

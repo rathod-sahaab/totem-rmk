@@ -1,16 +1,16 @@
 [package]
-name = "rmk-nrf52840"
-version = "0.2.0"
-authors = ["Haobo Gu <haobogu@outlook.com>"]
+name = "totem-rmk"
+version = "0.1.0"
+authors = ["rathod-sahaab <abhayonlyone@gmail.com>"]
 description = "Keyboard firmware written in Rust"
-homepage = "https://github.com/haobogu/rmk"
-repository = "https://github.com/haobogu/rmk"
+homepage = "https://github.com/rathod-sahaab/totem-rmk"
+repository = "https://github.com/rathod-sahaab/totem-rmk"
 readme = "../../README.md"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-rmk = { path = "../rmk/rmk", features = [
+rmk = { git = "https://github.com/haobogu/rmk", features = [
     "nrf52840_ble",
     "split",
     "async_matrix",
@@ -66,7 +66,6 @@ xz2 = "0.1.7"
 json = "0.12"
 const-gen = "1.6"
 
-# Split keyboard example
 [[bin]]
 name = "central"
 path = "src/central.rs"
