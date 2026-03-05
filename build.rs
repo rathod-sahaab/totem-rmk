@@ -19,7 +19,7 @@ use const_gen::*;
 use xz2::read::XzEncoder;
 
 fn main() {
-    println!("cargo:rerun-if-changed=keyboard.toml");
+    println!("cargo:rerun-if-changed=src/keyboard.toml");
 
     // Generate vial config at the root of project
     println!("cargo:rerun-if-changed=vial.json");

@@ -4,6 +4,9 @@ install_crate = { rustup_component_name = "llvm-tools" }
 [tasks.flip-link]
 install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = ["-h"] }
 
+[tasks.mkdir]
+script = "mkdir -p firmware"
+
 [tasks.objcopy-central]
 install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
     "objcopy",
@@ -18,9 +21,9 @@ args = [
     "--",
     "-O",
     "ihex",
-    "rmk-central.hex",
+    "firmware/rmk-central.hex",
 ]
-dependencies = ["install-llvm-tools", "flip-link"]
+dependencies = ["mkdir", "install-llvm-tools", "flip-link"]
 
 [tasks.objcopy-peripheral]
 install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
@@ -36,9 +39,9 @@ args = [
     "--",
     "-O",
     "ihex",
-    "rmk-peripheral.hex",
+    "firmware/rmk-peripheral.hex",
 ]
-dependencies = ["install-llvm-tools", "flip-link"]
+dependencies = ["mkdir", "install-llvm-tools", "flip-link"]
 
 [tasks.uf2-central]
 install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = [
@@ -49,9 +52,9 @@ command = "cargo"
 args = [
     "hex-to-uf2",
     "--input-path",
-    "rmk-central.hex",
+    "firmware/rmk-central.hex",
     "--output-path",
-    "rmk-central.uf2",
+    "firmware/rmk-central.uf2",
     "--family",
     "nrf52840",
 ]
@@ -66,9 +69,9 @@ command = "cargo"
 args = [
     "hex-to-uf2",
     "--input-path",
-    "rmk-peripheral.hex",
+    "firmware/rmk-peripheral.hex",
     "--output-path",
-    "rmk-peripheral.uf2",
+    "firmware/rmk-peripheral.uf2",
     "--family",
     "nrf52840",
 ]

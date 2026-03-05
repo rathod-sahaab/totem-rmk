@@ -1,0 +1,16 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 3
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[keyboard.toml]
+# Disable some auto-formatting features for this specific file
+trim_trailing_whitespace = false
+insert_final_newline = false
+# Some editors/plugins respect this to disable formatting
+format_on_save = false
