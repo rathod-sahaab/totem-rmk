@@ -4,8 +4,9 @@
 Cargo.lock
 
 # Binary artifacts (hex, uf2)
-/*.hex
-/*.uf2
+firmware/
+*.hex
+*.uf2
 
 # Nix / Direnv
 /.direnv/

@@ -29,6 +29,7 @@ nrf-mpsl = { git = "https://github.com/alexmoon/nrf-sdc", rev = "11d5c3c", featu
     "nrf52840",
 ] }
 bt-hci = { version = "0.6", features = ["defmt"] }
+nrf-pac = { version = "0.2", features = ["nrf52840"] }
 
 cortex-m = "0.7.7"
 cortex-m-rt = "0.7.5"
@@ -83,8 +84,10 @@ lto = false
 panic = 'unwind'
 
 [profile.release]
-codegen-units = 1       # better optimizations
-debug = true            # no overhead for bare-metal
-opt-level = "z"         # optimize for binary size
+codegen-units = 1
+debug = false
+opt-level = "z"
 overflow-checks = false
 lto = "fat"
+panic = "abort"
+strip = true

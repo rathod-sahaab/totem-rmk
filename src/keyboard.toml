@@ -1,0 +1,75 @@
+[keyboard]
+name = "Totem"
+product_name = "Totem"
+vendor_id = 0x4c4b
+product_id = 0x4643
+manufacturer = "abhay.rs"
+chip = "nrf52840"
+
+[layout]
+rows = 4
+cols = 10
+layers = 4
+
+keymap = [
+    # LAYER 0: QWERTY
+    [
+        # Matrix Row 0: Top Row
+                 [ "Q",     "W",     "E",     "R",     "T",                              "Y",     "U",     "I",     "O",     "P"],
+        # Matrix Row 1: Middle Row                                                
+                 [ "A",     "S",     "D",     "F",     "G",                              "H",     "J",     "K",     "L",     "Semicolon"],
+        # Matrix Row 2: Bottom Row                                                
+                 [ "Z",     "X",     "C",     "V",     "B",                              "N",      "M",    ",",     ".",     "Slash"],
+        # Matrix Row 3: Pinky Drop & Thumb Cluster & Pinky Drop Right
+        [ "Lshift",                 "No",   "Tab", "Space", "LGui",    "Backspace",  "Enter",  "RCtrl",   "No",                            "No"],
+    ],
+]
+
+
+
+[split]
+connection = "ble"
+
+[split.central]
+rows = 4
+cols = 5
+row_offset = 0
+col_offset = 5                                  # This board (the one currently assembled) is the RIGHT half
+ble_addr = [0x18, 0xe2, 0x21, 0x80, 0xc0, 0xc7]
+# Seeed XIAO nRF52840 battery ADC: P0.31, Divider 510k/1M
+battery_adc_pin = "P0_31"
+adc_divider_measured = 510
+adc_divider_total = 1510
+
+[split.central.matrix]
+matrix_type = "normal"
+row_pins = ["P0_02", "P0_03", "P0_28", "P0_29"]
+col_pins = ["P1_13", "P1_14", "P1_15", "P0_05", "P0_04"]
+
+[[split.central.output]]
+# Enable battery voltage divider on Seeed XIAO nRF52840
+pin = "P0_14"
+low_active = true
+initial_state_active = true
+
+[[split.peripheral]]
+rows = 4
+cols = 5
+row_offset = 0
+col_offset = 0                                  # The LEFT half (yet to be assembled)
+ble_addr = [0x7e, 0xfe, 0x73, 0x9e, 0x66, 0xe3]
+# Battery monitoring for peripheral
+battery_adc_pin = "P0_31"
+adc_divider_measured = 510
+adc_divider_total = 1510
+
+[split.peripheral.matrix]
+matrix_type = "normal"
+row_pins = ["P0_02", "P0_03", "P0_28", "P0_29"]
+col_pins = ["P0_04", "P0_05", "P1_15", "P1_14", "P1_13"]
+
+[[split.peripheral.output]]
+# Enable battery voltage divider on Seeed XIAO nRF52840
+pin = "P0_14"
+low_active = true
+initial_state_active = true
