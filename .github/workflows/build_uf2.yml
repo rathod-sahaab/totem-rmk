@@ -23,15 +23,6 @@ jobs:
     - name: Install Nix
       uses: DeterminateSystems/determinate-nix-action@v3
 
-    - name: Magic Nix Cache
-      uses: DeterminateSystems/magic-nix-cache-action@v12
-
-    - name: Rust Cache
-      uses: Swatinem/rust-cache@v2
-      with:
-        # The cache should be shared across different branches if possible
-        shared-key: "totem-rmk-cache"
-
     - name: Build UF2
       run: |
         nix develop --command cargo make uf2 --release
